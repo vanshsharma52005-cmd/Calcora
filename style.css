@@ -1,0 +1,320 @@
+/* =========================================
+   1. Color Variables (Theme)
+   Keeping colors here makes restyling easy.
+   ========================================= */
+:root {
+  --bg-top: #eef2ff;
+  --bg-bottom: #dbeafe;
+  --card-bg: #1e293b;
+  --display-bg: #0f172a;
+  --text-light: #f8fafc;
+  --text-muted: #94a3b8;
+  --btn-number: #334155;
+  --btn-number-hover: #475569;
+  --btn-action: #475569;
+  --btn-action-hover: #64748b;
+  --btn-operator: #f59e0b;
+  --btn-operator-hover: #fbbf24;
+  --btn-equals: #10b981;
+  --btn-equals-hover: #34d399;
+  --error-color: #f87171;
+}
+
+/* =========================================
+   2. Basic Reset & Page Layout
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(135deg, var(--bg-top), var(--bg-bottom));
+  color: var(--text-light);
+}
+
+/* Keeps the calculator and history panel responsive */
+.app {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* =========================================
+   3. Calculator Card
+   ========================================= */
+.calculator {
+  background-color: var(--card-bg);
+  border-radius: 20px;
+  padding: 1.25rem;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+  width: 100%;
+}
+
+/* =========================================
+   4. Display Screen
+   ========================================= */
+.display {
+  background-color: var(--display-bg);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  min-height: 104px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 0.35rem;
+  text-align: right;
+  overflow: hidden;
+}
+
+.previous-operand {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  min-height: 1.25rem;
+  word-break: break-all;
+}
+
+.current-operand {
+  /* clamp() scales the font smoothly between phone and desktop sizes */
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  font-weight: 600;
+  color: var(--text-light);
+  line-height: 1.2;
+  width: 100%;
+  word-break: break-all;
+}
+
+/* Applied by JavaScript when showing an error like "Cannot divide by 0" */
+.current-operand.error {
+  font-size: clamp(1.1rem, 4.5vw, 1.35rem);
+  color: var(--error-color);
+  font-weight: 500;
+}
+
+/* =========================================
+   5. Buttons Grid
+   ========================================= */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7rem;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 1rem 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.08s ease;
+  user-select: none;
+}
+
+/* Slight press effect when clicking a button */
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* Clear keyboard focus ring for accessibility */
+.btn:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* Makes AC and 0 span two columns */
+.span-two {
+  grid-column: span 2;
+}
+
+/* Button color groups */
+.btn-number {
+  background-color: var(--btn-number);
+}
+
+.btn-number:hover {
+  background-color: var(--btn-number-hover);
+}
+
+.btn-action {
+  background-color: var(--btn-action);
+  font-size: 1.05rem;
+}
+
+.btn-action:hover {
+  background-color: var(--btn-action-hover);
+}
+
+.btn-operator {
+  background-color: var(--btn-operator);
+  color: #0f172a;
+}
+
+.btn-operator:hover {
+  background-color: var(--btn-operator-hover);
+}
+
+.btn-equals {
+  background-color: var(--btn-equals);
+  color: #0f172a;
+}
+
+.btn-equals:hover {
+  background-color: var(--btn-equals-hover);
+}
+
+/* =========================================
+   6. Calculation History Panel
+   Matches the calculator card theme.
+   ========================================= */
+.history {
+  background-color: var(--card-bg);
+  border-radius: 20px;
+  padding: 1.25rem;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: 100%;
+  max-height: 460px;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.history-header h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.btn-clear-history {
+  background-color: var(--btn-action);
+  color: var(--text-light);
+  border: none;
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-clear-history:hover:not(:disabled) {
+  background-color: var(--btn-action-hover);
+}
+
+.btn-clear-history:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-clear-history:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.history-empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.history-item {
+  background-color: var(--display-bg);
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  text-align: right;
+  word-break: break-all;
+}
+
+.history-expression {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.history-result {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.hidden {
+  display: none;
+}
+
+/* =========================================
+   7. Responsive Layout Adjustments
+   ========================================= */
+/* Side-by-side layout on tablets and desktops */
+@media (min-width: 720px) {
+  .app {
+    max-width: 700px;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .calculator {
+    flex: 1.15;
+  }
+
+  .history {
+    flex: 0.85;
+    max-height: none;
+  }
+
+  .history-list {
+    max-height: 360px;
+  }
+}
+
+@media (max-width: 380px) {
+  body {
+    padding: 0.5rem;
+  }
+
+  .calculator,
+  .history {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+
+  .buttons {
+    gap: 0.5rem;
+  }
+
+  .btn {
+    padding: 0.85rem 0.4rem;
+    font-size: 1.15rem;
+  }
+}

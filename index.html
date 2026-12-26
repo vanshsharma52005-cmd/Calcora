@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalcX – Smart Calculator Studio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/calcx-logo.svg" />
+
+  <!-- Typography: Inter (UI) & JetBrains Mono (numbers), with system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular CalcX stylesheets -->
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Studio Header -->
+    <header class="studio-header">
+      <div class="brand">
+        <img
+          src="assets/calcx-logo.svg"
+          alt="CalcX logo"
+          class="brand-mark"
+          width="38"
+          height="38"
+        />
+        <div class="brand-text">
+          <span class="brand-title">CalcX</span>
+          <span class="brand-subtitle">Smart Calculator Studio</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- One-of-four mode choice, implemented as an accessible radio group. -->
+        <div class="mode-switch" role="radiogroup" aria-label="Calculator mode">
+          <button
+            type="button"
+            class="mode-tab active"
+            data-mode="standard"
+            role="radio"
+            aria-checked="true"
+            tabindex="0"
+          >
+            Standard
+          </button>
+          <button
+            type="button"
+            class="mode-tab"
+            data-mode="scientific"
+            role="radio"
+            aria-checked="false"
+            tabindex="-1"
+          >
+            Scientific
+          </button>
+          <button
+            type="button"
+            class="mode-tab"
+            data-mode="converter"
+            role="radio"
+            aria-checked="false"
+            tabindex="-1"
+          >
+            Converter
+          </button>
+          <button
+            type="button"
+            class="mode-tab"
+            data-mode="graph"
+            role="radio"
+            aria-checked="false"
+            tabindex="-1"
+          >
+            Graph
+          </button>
+        </div>
+
+        <!-- Theme Switcher (Dark / Light) -->
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Switch to light theme"
+          aria-pressed="false"
+        >
+          <!-- Sun icon shown in Dark mode -->
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon shown in Light mode -->
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-toggle-label">Light</span>
+        </button>
+      </div>
+    </header>
+
+    <p id="storage-feedback" class="storage-feedback hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+
+    <!-- Main Workspace: Existing Calculator & History preserved cleanly -->
+    <main class="app">
+      <section class="calculator" aria-label="Standard Calculator">
+        <!-- Display screen showing mode/memory badges, previous expression, and current value -->
+        <div class="display" aria-live="polite">
+          <div class="display-meta">
+            <div class="display-badges">
+              <span id="angle-indicator" class="angle-indicator hidden" aria-label="Angle mode: Degrees">DEG</span>
+              <span id="memory-indicator" class="memory-indicator hidden">M</span>
+            </div>
+            <span id="memory-feedback" class="memory-feedback hidden" role="status"></span>
+          </div>
+          <div id="previous-operand" class="previous-operand"></div>
+          <div id="current-operand" class="current-operand">0</div>
+        </div>
+
+        <!-- Memory controls row -->
+        <div class="memory-bar" role="group" aria-label="Memory functions">
+          <button type="button" class="btn-memory is-empty" data-memory="clear" aria-label="Memory Clear" aria-disabled="true" title="Clear memory">
+            MC
+          </button>
+          <button type="button" class="btn-memory is-empty" data-memory="recall" aria-label="Memory Recall" aria-disabled="true" title="Recall memory">
+            MR
+          </button>
+          <button type="button" class="btn-memory" data-memory="add" aria-label="Memory Add" title="Add to memory">
+            M+
+          </button>
+          <button type="button" class="btn-memory" data-memory="subtract" aria-label="Memory Subtract" title="Subtract from memory">
+            M&minus;
+          </button>
+          <button type="button" class="btn-memory" data-memory="store" aria-label="Memory Store" title="Store in memory">
+            MS
+          </button>
+        </div>
+
+        <!-- Scientific keypad (shown only in Scientific mode) -->
+        <div class="scientific-pad hidden" role="group" aria-label="Scientific functions">
+          <button type="button" id="angle-toggle" class="btn-sci btn-sci-angle span-two" data-sci="angle" aria-label="Toggle Degrees and Radians">
+            DEG
+          </button>
+          <button type="button" class="btn-sci" data-sci="(" aria-label="Open parenthesis">(</button>
+          <button type="button" class="btn-sci" data-sci=")" aria-label="Close parenthesis">)</button>
+          <button type="button" class="btn-sci" data-sci="!" aria-label="Factorial">n!</button>
+
+          <button type="button" class="btn-sci" data-sci="sin(" aria-label="Sine">sin</button>
+          <button type="button" class="btn-sci" data-sci="cos(" aria-label="Cosine">cos</button>
+          <button type="button" class="btn-sci" data-sci="tan(" aria-label="Tangent">tan</button>
+          <button type="button" class="btn-sci" data-sci="log(" aria-label="Logarithm base 10">log</button>
+          <button type="button" class="btn-sci" data-sci="ln(" aria-label="Natural logarithm">ln</button>
+
+          <button type="button" class="btn-sci" data-sci="sqrt(" aria-label="Square root">&radic;</button>
+          <button type="button" class="btn-sci" data-sci="^2" aria-label="Square">x&sup2;</button>
+          <button type="button" class="btn-sci" data-sci="^" aria-label="Power">x&#x02b8;</button>
+          <button type="button" class="btn-sci" data-sci="π" aria-label="Pi">&pi;</button>
+          <button type="button" class="btn-sci" data-sci="e" aria-label="Euler's number">e</button>
+        </div>
+
+        <!-- Button grid (4 columns x 5 rows) -->
+        <!-- data-* attributes are used by js/app.js for button event delegation -->
+        <div class="buttons">
+          <button type="button" class="btn btn-action span-two" data-action="clear" aria-label="All clear">
+            AC
+          </button>
+          <button type="button" class="btn btn-action" data-action="delete" aria-label="Delete last digit">
+            DEL
+          </button>
+          <button type="button" class="btn btn-operator" data-operator="/" aria-label="Divide">
+            &divide;
+          </button>
+
+          <button type="button" class="btn btn-number" data-number="7">7</button>
+          <button type="button" class="btn btn-number" data-number="8">8</button>
+          <button type="button" class="btn btn-number" data-number="9">9</button>
+          <button type="button" class="btn btn-operator" data-operator="*" aria-label="Multiply">
+            &times;
+          </button>
+
+          <button type="button" class="btn btn-number" data-number="4">4</button>
+          <button type="button" class="btn btn-number" data-number="5">5</button>
+          <button type="button" class="btn btn-number" data-number="6">6</button>
+          <button type="button" class="btn btn-operator" data-operator="-" aria-label="Subtract">
+            &minus;
+          </button>
+
+          <button type="button" class="btn btn-number" data-number="1">1</button>
+          <button type="button" class="btn btn-number" data-number="2">2</button>
+          <button type="button" class="btn btn-number" data-number="3">3</button>
+          <button type="button" class="btn btn-operator" data-operator="+" aria-label="Add">
+            +
+          </button>
+
+          <button type="button" class="btn btn-number span-two" data-number="0">0</button>
+          <button type="button" class="btn btn-number" data-number="." aria-label="Decimal point">
+            .
+          </button>
+          <button type="button" class="btn btn-equals" data-action="equals" aria-label="Equals">
+            =
+          </button>
+        </div>
+      </section>
+
+      <!-- Unit Converter panel (shown only in Converter mode) -->
+      <section id="converter-panel" class="converter hidden" aria-label="Unit Converter">
+        <div class="converter-field">
+          <label for="converter-category" class="converter-label">Category</label>
+          <select id="converter-category" class="converter-select"></select>
+        </div>
+
+        <p id="converter-note" class="converter-note hidden"></p>
+
+        <div class="converter-card">
+          <div class="converter-row-header">
+            <label for="converter-input" class="converter-label">From</label>
+            <button type="button" id="converter-clear" class="converter-mini-btn">
+              Clear
+            </button>
+          </div>
+          <div class="converter-input-group">
+            <input
+              id="converter-input"
+              class="converter-input"
+              type="text"
+              inputmode="decimal"
+              value="1"
+              placeholder="Enter value"
+              autocomplete="off"
+              aria-label="Value to convert"
+            />
+            <select id="converter-from" class="converter-select" aria-label="From unit"></select>
+          </div>
+        </div>
+
+        <div class="converter-swap-row">
+          <button
+            type="button"
+            id="converter-swap"
+            class="btn-swap"
+            aria-label="Swap units"
+            title="Swap From and To units"
+          >
+            &#8645; Swap Units
+          </button>
+        </div>
+
+        <div class="converter-card">
+          <div class="converter-row-header">
+            <span class="converter-label">To</span>
+            <button type="button" id="converter-copy" class="converter-mini-btn">
+              Copy
+            </button>
+          </div>
+          <div class="converter-result-box" aria-live="polite">
+            <div id="converter-output" class="converter-output">1000</div>
+            <div id="converter-summary" class="converter-summary">1 km = 1000 m</div>
+          </div>
+          <select id="converter-to" class="converter-select" aria-label="To unit"></select>
+        </div>
+      </section>
+
+      <!-- Calculation history panel -->
+      <section class="history" aria-label="Calculation History">
+        <div class="history-header">
+          <div class="history-title-group">
+            <h2>History</h2>
+            <span id="history-count" class="history-count hidden" aria-label="Saved calculations count">0</span>
+          </div>
+          <button
+            type="button"
+            id="clear-history"
+            class="btn-clear-history"
+            aria-label="Clear calculation history"
+          >
+            Clear History
+          </button>
+        </div>
+
+        <p id="history-empty" class="history-empty">No calculations yet.</p>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
+
+      <!-- Graph Plotter Studio (shown only in Graph mode) -->
+      <section id="graph-panel" class="graph-studio hidden" aria-label="Graph Plotter">
+        <div class="graph-sidebar">
+          <form id="graph-form" class="graph-form" novalidate>
+            <label for="graph-input" class="converter-label">Function f(x)</label>
+            <div class="graph-input-row">
+              <input
+                id="graph-input"
+                class="graph-input"
+                type="text"
+                placeholder="e.g. sin(x), x^2, 1/x"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Enter mathematical expression using x"
+              />
+              <button type="submit" id="graph-add" class="btn-graph-add">
+                Plot
+              </button>
+            </div>
+            <p id="graph-error" class="graph-error hidden" role="alert"></p>
+          </form>
+
+          <div class="graph-presets" aria-label="Quick example functions">
+            <button type="button" class="graph-preset-btn" data-preset="x^2">x&sup2;</button>
+            <button type="button" class="graph-preset-btn" data-preset="sin(x)">sin(x)</button>
+            <button type="button" class="graph-preset-btn" data-preset="cos(x)">cos(x)</button>
+            <button type="button" class="graph-preset-btn" data-preset="1/x">1/x</button>
+            <button type="button" class="graph-preset-btn" data-preset="sqrt(x)">&radic;x</button>
+            <button type="button" class="graph-preset-btn" data-preset="abs(x)">|x|</button>
+          </div>
+
+          <div class="graph-list-header">
+            <span class="converter-label">Active Functions (Max 5)</span>
+          </div>
+          <p id="graph-empty" class="graph-empty hidden">Add a function above to plot.</p>
+          <ul id="graph-list" class="graph-list"></ul>
+        </div>
+
+        <div class="graph-stage">
+          <div class="graph-toolbar">
+            <div class="graph-controls">
+              <button type="button" id="graph-angle-toggle" class="btn-graph-ctrl btn-graph-angle">
+                RAD
+              </button>
+              <button type="button" id="graph-zoom-in" class="btn-graph-ctrl" aria-label="Zoom in" title="Zoom in">
+                +
+              </button>
+              <button type="button" id="graph-zoom-out" class="btn-graph-ctrl" aria-label="Zoom out" title="Zoom out">
+                &minus;
+              </button>
+              <button type="button" id="graph-reset" class="btn-graph-ctrl" aria-label="Reset graph view">
+                Reset
+              </button>
+            </div>
+            <span id="graph-coords" class="graph-coords" aria-live="polite">
+              Hover or drag graph to inspect
+            </span>
+          </div>
+
+          <div class="graph-canvas-wrap">
+            <canvas
+              id="graph-canvas"
+              class="graph-canvas"
+              aria-label="Interactive function graph"
+              aria-describedby="graph-keyboard-help"
+              tabindex="0"
+            ></canvas>
+          </div>
+          <p id="graph-keyboard-help" class="sr-only">
+            Graph keyboard controls: Arrow keys pan the graph. Hold Shift and press an arrow key to move the coordinate inspection crosshair. The current x and y coordinates are announced after a short pause. Tab moves focus out of the graph.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal keyboard shortcut legend -->
+    <footer class="studio-footer" aria-label="Keyboard shortcuts">
+      <span class="shortcut-hint"><kbd class="kbd">0–9</kbd> Numbers</span>
+      <span class="shortcut-hint"><kbd class="kbd">+ − * /</kbd> Operators</span>
+      <span class="shortcut-hint"><kbd class="kbd">Enter</kbd> Calculate</span>
+      <span class="shortcut-hint"><kbd class="kbd">Backspace</kbd> Delete</span>
+      <span class="shortcut-hint"><kbd class="kbd">Esc</kbd> Clear</span>
+    </footer>
+  </div>
+
+  <!-- CalcX ES Module entry point -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
