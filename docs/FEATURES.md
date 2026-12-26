@@ -1,4 +1,4 @@
-# CalcX Features
+# Calcora Features
 
 This page describes what the current application implements and notes the boundaries verified in its source and tests.
 
@@ -57,7 +57,7 @@ Successful Standard and Scientific calculations are stored newest first. Each en
 
 ## Themes and Responsive Layout
 
-CalcX has dark and light themes. The current choice is saved to browser `localStorage`. The styles include responsive layout rules for smaller screens and a reduced-motion preference rule.
+Calcora has dark and light themes. The current choice is saved to browser `localStorage`. The styles include responsive layout rules for smaller screens and a reduced-motion preference rule.
 
 ## Browser and Storage Notes
 

@@ -1,5 +1,5 @@
 // =========================================================
-// CalcX Unit Converter UI Module
+// Calcora Unit Converter UI Module
 // Manages category/unit selectors, live conversion updates,
 // swap/clear/copy actions, and validation feedback.
 // =========================================================

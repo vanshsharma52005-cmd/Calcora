@@ -1,6 +1,6 @@
-# CalcX Architecture
+# Calcora Architecture
 
-This guide explains how the current CalcX page is assembled and where its behavior lives. It describes the implementation in the repository; it is not a proposed redesign.
+This guide explains how the current Calcora page is assembled and where its behavior lives. It describes the implementation in the repository; it is not a proposed redesign.
 
 ## Runtime Overview
 
@@ -24,7 +24,7 @@ There is no bundler or framework in the current project. `index.html` does not l
 - `css/themes.css` defines color variables for dark and light themes.
 - `css/base.css` provides shared page and layout rules.
 - `css/components.css` styles the feature-specific controls and panels.
-- `assets/calcx-logo.svg` is the application logo.
+- `assets/calcx-logo.svg` is the Calcora application logo.
 
 ### Application wiring
 

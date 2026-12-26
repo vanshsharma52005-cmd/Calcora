@@ -1,5 +1,5 @@
 // =========================================================
-// CalcX Theme Controller (ES Module)
+// Calcora Theme Controller (ES Module)
 // Manages Dark (default) and Light themes and saves the
 // user's preference via the shared safe storage helper.
 // =========================================================

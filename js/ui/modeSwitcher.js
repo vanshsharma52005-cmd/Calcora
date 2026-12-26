@@ -1,5 +1,5 @@
 // =========================================================
-// CalcX Mode Switcher
+// Calcora Mode Switcher
 // Keeps the mode radio group state in sync and supports the
 // arrow-key navigation expected by the radio group pattern.
 // =========================================================

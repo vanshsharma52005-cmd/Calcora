@@ -1,11 +1,11 @@
 // =========================================================
-// CalcX Storage Feedback
+// Calcora Storage Feedback
 // Shows one accessible, shared notice when a preference or
 // user value could not be saved to browser storage.
 // =========================================================
 
 const STORAGE_WARNING =
-  "CalcX couldn't save this change. It may not be available after reload.";
+  "Calcora couldn't save this change. It may not be available after reload.";
 
 export function createStorageFeedback(
   element,

@@ -1,5 +1,5 @@
 // =========================================================
-// CalcX Pure Graph Data & Sampling Module
+// Calcora Pure Graph Data & Sampling Module
 // Manages function list (max 5), viewport math, grid ticks,
 // and safe curve sampling with discontinuity detection.
 // Contains ZERO DOM or Canvas code.

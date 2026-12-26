@@ -1,7 +1,12 @@
 /* =========================================================
-   CalcX Studio Components
+   Calcora Studio Components
    Header, Mode Bar, Calculator, History & Footer
    ========================================================= */
+
+button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
 
 /* --- Studio Header --- */
 .studio-header {
@@ -78,7 +83,8 @@
 .mode-tab {
   border: none;
   border-radius: var(--radius-pill);
-  padding: 0.38rem 0.85rem;
+  min-height: 40px;
+  padding: 0.5rem 0.8rem;
   background: transparent;
   color: var(--text-secondary);
   font-family: var(--font-sans);
@@ -111,6 +117,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: 40px;
   padding: 0.5rem 0.85rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
@@ -284,6 +291,7 @@
 }
 
 .btn-memory {
+  min-height: 40px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   padding: 0.48rem 0.25rem;
@@ -318,7 +326,7 @@
 }
 
 .btn-memory.is-empty {
-  opacity: 0.45;
+  opacity: 0.68;
 }
 
 /* --- Scientific Keypad --- */
@@ -335,6 +343,7 @@
 }
 
 .btn-sci {
+  min-height: 40px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   padding: 0.56rem 0.25rem;
@@ -446,7 +455,7 @@
   background-color: var(--bg-panel);
   color: var(--text-primary);
   padding: 0.65rem 0.85rem;
-  font-size: 0.94rem;
+  font-size: 1rem;
   transition:
     border-color var(--transition-fast),
     background-color var(--transition-smooth);
@@ -483,6 +492,7 @@
 }
 
 .btn-swap {
+  min-height: 40px;
   border: 1px solid var(--accent-border);
   border-radius: var(--radius-pill);
   background-color: var(--accent-soft);
@@ -511,6 +521,7 @@
 }
 
 .converter-mini-btn {
+  min-height: 36px;
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   background-color: var(--bg-chip);
@@ -532,7 +543,7 @@
 }
 
 .converter-mini-btn:disabled {
-  opacity: 0.4;
+  opacity: 0.58;
   cursor: not-allowed;
 }
 
@@ -619,7 +630,7 @@
   color: var(--text-primary);
   padding: 0.6rem 0.8rem;
   font-family: var(--font-mono);
-  font-size: 0.92rem;
+  font-size: 1rem;
   transition: border-color var(--transition-fast);
 }
 
@@ -634,6 +645,7 @@
 }
 
 .btn-graph-add {
+  min-height: 40px;
   border: none;
   border-radius: var(--radius-md);
   background-color: var(--accent);
@@ -670,6 +682,7 @@
 }
 
 .graph-preset-btn {
+  min-height: 36px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-pill);
   background-color: var(--bg-chip);
@@ -779,6 +792,7 @@
 }
 
 .btn-graph-ctrl {
+  min-height: 40px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   background-color: var(--bg-display);
@@ -1014,6 +1028,7 @@
 }
 
 .btn-clear-history {
+  min-height: 38px;
   background-color: var(--key-action-bg);
   color: var(--key-action-text);
   border: 1px solid var(--border-subtle);
@@ -1035,7 +1050,7 @@
 }
 
 .btn-clear-history:disabled {
-  opacity: 0.4;
+  opacity: 0.58;
   cursor: not-allowed;
 }
 
@@ -1096,6 +1111,8 @@
 }
 
 .history-item-btn {
+  min-height: 36px;
+  min-width: 36px;
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-chip);
   color: var(--text-muted);

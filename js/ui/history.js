@@ -1,5 +1,5 @@
 // =========================================================
-// CalcX History UI Module
+// Calcora History UI Module
 // Persists up to 50 validated calculations in localStorage,
 // displays newest entries first, and provides copy/remove UX.
 // =========================================================

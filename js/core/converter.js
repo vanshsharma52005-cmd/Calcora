@@ -1,5 +1,5 @@
 // =========================================================
-// CalcX Pure Unit Converter Engine
+// Calcora Pure Unit Converter Engine
 // Data-driven unit definitions and conversion formulas.
 // Contains ZERO DOM code and zero eval()/Function().
 // Data Storage uses decimal (base 10) SI units:

@@ -1,5 +1,5 @@
 // =========================================================
-// CalcX HTML5 Canvas Graph Renderer & Interaction
+// Calcora HTML5 Canvas Graph Renderer & Interaction
 // Draws coordinate grid, axes, origin, labels, curves,
 // and crosshair. Handles pan, wheel zoom, and resize.
 // =========================================================

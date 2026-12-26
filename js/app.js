@@ -1,5 +1,5 @@
 // =========================================================
-// CalcX Application Entry Point (ES Module)
+// Calcora Application Entry Point (ES Module)
 // Connects Standard & Scientific calculators, Memory,
 // History, Theme, Display, and Keyboard UI modules.
 // =========================================================

@@ -1,5 +1,5 @@
 // =========================================================
-// CalcX Graph UI Module
+// Calcora Graph UI Module
 // Manages the function list (up to 5), expression input,
 // validation feedback, presets, DEG/RAD & zoom controls.
 // =========================================================

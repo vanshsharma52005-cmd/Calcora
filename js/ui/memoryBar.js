@@ -1,5 +1,5 @@
 // =========================================================
-// CalcX Memory Bar UI Module
+// Calcora Memory Bar UI Module
 // Updates the memory indicator badge, empty/stored button
 // states, and temporary feedback message in the display.
 // =========================================================

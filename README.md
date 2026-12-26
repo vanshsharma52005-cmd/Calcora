@@ -1,6 +1,8 @@
-# CalcX – Smart Calculator Studio
+# Calcora – Smart Calculator Studio
 
-CalcX is a responsive calculator app with four modes: Standard, Scientific, Unit Converter, and Graph Plotter. It is built with HTML, CSS, and browser JavaScript modules, with no build step or third-party JavaScript dependencies.
+**Calculate. Convert. Visualize.**
+
+Calcora is a responsive calculator app with four modes: Standard, Scientific, Unit Converter, and Graph Plotter. It is built with HTML, CSS, and browser JavaScript modules, with no build step or third-party JavaScript dependencies.
 
 ## Features
 
@@ -16,7 +18,7 @@ CalcX is a responsive calculator app with four modes: Standard, Scientific, Unit
 - Evaluate expressions with parentheses, precedence, unary signs, powers, and factorials.
 - Use square root, sine, cosine, tangent, base-10 logarithm, and natural logarithm.
 - Use π and e; choose degrees or radians for trigonometric functions.
-- Expressions are parsed by CalcX's defined math grammar rather than executed as JavaScript.
+- Expressions are parsed by Calcora's defined math grammar rather than executed as JavaScript.
 
 ### Unit Converter
 
@@ -35,7 +37,7 @@ Convert finite decimal or scientific-notation values in eight categories: length
 - Memory supports MC, MR, M+, M−, and MS in Standard and Scientific modes.
 - History stores up to 50 successful Standard and Scientific calculations, newest first. Entries can be copied, removed, or cleared. Consecutive duplicates are skipped.
 - Switch between dark and light themes.
-- Theme, mode, memory, and History use browser `localStorage`. If a write fails, CalcX keeps the current session usable and shows a brief save warning.
+- Theme, mode, memory, and History use browser `localStorage`. If a write fails, Calcora keeps the current session usable and shows a brief save warning.
 
 ### Keyboard and Accessibility
 

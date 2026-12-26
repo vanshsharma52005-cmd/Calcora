@@ -1,5 +1,5 @@
 // =========================================================
-// CalcX Scientific Calculator State Engine (Pure Logic)
+// Calcora Scientific Calculator State Engine (Pure Logic)
 // Builds expression strings safely and evaluates them via
 // js/core/expression.js without touching the DOM.
 // =========================================================

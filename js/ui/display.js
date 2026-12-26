@@ -1,5 +1,5 @@
 // =========================================================
-// CalcX Display UI Module
+// Calcora Display UI Module
 // Updates only the display DOM elements from a calculator
 // state snapshot — contains zero math logic.
 // =========================================================

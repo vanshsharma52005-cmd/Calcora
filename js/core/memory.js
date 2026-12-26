@@ -1,5 +1,5 @@
 // =========================================================
-// CalcX Core Memory Module (Pure JavaScript Logic)
+// Calcora Core Memory Module (Pure JavaScript Logic)
 // Handles MC, MR, M+, M-, and MS with decimal & negative
 // number support and safe localStorage persistence.
 // =========================================================

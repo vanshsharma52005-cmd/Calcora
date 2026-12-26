@@ -1,5 +1,5 @@
 // =========================================================
-// CalcX Keyboard Input Module
+// Calcora Keyboard Input Module
 // Maps physical keyboard keys to calculator callbacks while
 // ignoring browser shortcuts and editable form controls.
 // =========================================================

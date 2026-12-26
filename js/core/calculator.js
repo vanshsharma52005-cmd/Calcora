@@ -1,5 +1,5 @@
 // =========================================================
-// CalcX Core Calculator Engine (Pure JavaScript Logic)
+// Calcora Core Calculator Engine (Pure JavaScript Logic)
 // Refactored directly from the verified script.js engine.
 // Contains ZERO DOM code so it can be reused and tested easily.
 // =========================================================

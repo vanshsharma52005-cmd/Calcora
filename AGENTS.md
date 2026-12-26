@@ -1,4 +1,4 @@
-# CalcX – Smart Calculator Studio
+# Calcora – Smart Calculator Studio
 
 Project guidance for AI coding assistants and contributors. Read this file before starting each new task.
 

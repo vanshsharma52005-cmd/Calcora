@@ -1,6 +1,6 @@
-# CalcX Development Guide
+# Calcora Development Guide
 
-This guide is for people learning the project or making small, reviewable improvements. CalcX currently uses plain HTML, CSS, and JavaScript ES modules, so there is no dependency installation or compile step.
+This guide is for people learning the project or making small, reviewable improvements. Calcora currently uses plain HTML, CSS, and JavaScript ES modules, so there is no dependency installation or compile step.
 
 ## Requirements
 

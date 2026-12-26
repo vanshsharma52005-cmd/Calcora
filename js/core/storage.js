@@ -1,5 +1,5 @@
 // =========================================================
-// CalcX Safe Storage Helper
+// Calcora Safe Storage Helper
 // Wraps localStorage in try/catch so restricted browsing
 // modes, quota limits, or bad JSON never crash the app.
 // =========================================================

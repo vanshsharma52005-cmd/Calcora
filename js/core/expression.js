@@ -1,5 +1,5 @@
 // =========================================================
-// CalcX Safe Mathematical Expression Engine
+// Calcora Safe Mathematical Expression Engine
 // Uses a custom tokenizer, Shunting-yard parser (RPN),
 // and stack evaluator. Zero eval() or Function() usage.
 // =========================================================
