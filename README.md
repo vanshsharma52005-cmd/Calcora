@@ -97,13 +97,19 @@ Convert finite decimal or scientific-notation values in eight categories: length
 └── README.md
 ```
 
-## Screenshots
+## Preview
 
-Application screenshots have not been captured yet. Add genuine screenshots here when available:
+![Calcora Standard Calculator in dark theme](./Smart-Calculator%3Ascreenshots%3A/standard-calculator.png)
+
+*Standard Calculator in dark theme, with the keypad and History panel visible.*
+
+### Additional screenshots
+
+Other genuine screenshots can be added here when available:
 
 | View | Screenshot |
 | --- | --- |
-| Standard Calculator, dark theme | `[Screenshot placeholder: Standard dark]` |
+| Standard Calculator, dark theme | Shown above |
 | Scientific Calculator | `[Screenshot placeholder: Scientific mode]` |
 | Unit Converter | `[Screenshot placeholder: Converter mode]` |
 | Graph Plotter | `[Screenshot placeholder: Graph mode]` |
