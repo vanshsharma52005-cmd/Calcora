@@ -101,19 +101,19 @@ Convert finite decimal or scientific-notation values in eight categories: length
 
 ![Calcora Standard Calculator in dark theme](./Smart-Calculator%3Ascreenshots%3A/standard-calculator.png)
 
-*Standard Calculator in dark theme, with the keypad and History panel visible.*
+*Standard Calculator: dark theme, keypad, Memory controls, and History panel.*
 
-### Additional screenshots
+![Calcora Scientific Calculator](./Smart-Calculator%3Ascreenshots%3A/scientific-calculator.png)
 
-Other genuine screenshots can be added here when available:
+*Scientific Calculator: scientific keypad, angle mode, and calculation History.*
 
-| View | Screenshot |
-| --- | --- |
-| Standard Calculator, dark theme | Shown above |
-| Scientific Calculator | `[Screenshot placeholder: Scientific mode]` |
-| Unit Converter | `[Screenshot placeholder: Converter mode]` |
-| Graph Plotter | `[Screenshot placeholder: Graph mode]` |
-| Light theme | `[Screenshot placeholder: Light theme]` |
+![Calcora Unit Converter](./Smart-Calculator%3Ascreenshots%3A/unit-converter.png)
+
+*Unit Converter: category, source and destination units, and live result.*
+
+![Calcora Graph Plotter](./Smart-Calculator%3Ascreenshots%3A/graph-plotter.png)
+
+*Graph Plotter: function controls and plotted curves.*
 
 ## Setup and Running
 
