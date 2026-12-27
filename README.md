@@ -4,65 +4,70 @@
 
 **Calculate. Convert. Visualize.**
 
-Calcora is a responsive calculator app with four modes: Standard, Scientific, Unit Converter, and Graph Plotter. It is built with HTML, CSS, and browser JavaScript modules, with no build step or third-party JavaScript dependencies.
+## About Calcora
 
-## Features
+Calcora is a browser-based calculator application for everyday arithmetic, scientific calculations, unit conversions, and exploring functions on a graph. Its four modes are Standard Calculator, Scientific Calculator, Unit Converter, and Graph Plotter. The app runs as a static site and does not require a build step or JavaScript dependency installation.
 
-### Standard Calculator
+## Preview
 
-- Add, subtract, multiply, and divide with decimal input and chained basic operations.
-- Use AC, DEL, and equals controls.
-- Use keyboard digits, `.`, `+`, `-`, `*`, `/`, Enter or `=`, Backspace, and Escape.
-- Division by zero displays an error and is not added to History.
+![Calcora Standard Calculator in dark theme](./Smart-Calculator%3Ascreenshots%3A/standard-calculator.png)
 
-### Scientific Calculator
+*Standard Calculator: dark theme, keypad, Memory controls, and History panel.*
 
-- Evaluate expressions with parentheses, precedence, unary signs, powers, and factorials.
-- Use square root, sine, cosine, tangent, base-10 logarithm, and natural logarithm.
-- Use π and e; choose degrees or radians for trigonometric functions.
-- Expressions are parsed by Calcora's defined math grammar rather than executed as JavaScript.
+![Calcora Scientific Calculator](./Smart-Calculator%3Ascreenshots%3A/scientific-calculator.png)
 
-### Unit Converter
+*Scientific Calculator: scientific keypad, angle mode, and calculation History.*
 
-Convert finite decimal or scientific-notation values in eight categories: length, weight/mass, temperature, area, volume, speed, time, and data storage. Swap units, clear the input, and copy a valid result when browser clipboard access is available. Data storage conversions use decimal (base 10) units.
+![Calcora Unit Converter](./Smart-Calculator%3Ascreenshots%3A/unit-converter.png)
 
-### Graph Plotter
+*Unit Converter: category, source and destination units, and live result.*
 
-- Plot up to five functions of `x`; six presets include `x^2`, `sin(x)`, `cos(x)`, `1/x`, `sqrt(x)`, and `abs(x)`.
-- Add, hide, and remove functions; select degrees or radians.
-- Zoom, reset the view, and pan with pointer dragging or the keyboard.
-- Hover or drag to inspect coordinates. Focus the canvas and use Arrow keys to pan; hold Shift with an arrow key to move the coordinate crosshair. Screen readers receive keyboard instructions and settled coordinate updates.
-- The graph starts with `x^2`. Functions and viewport are currently kept in memory and reset on reload.
+![Calcora Graph Plotter](./Smart-Calculator%3Ascreenshots%3A/graph-plotter.png)
 
-### Memory, History, and Themes
+*Graph Plotter: function controls and plotted curves.*
 
-- Memory supports MC, MR, M+, M−, and MS in Standard and Scientific modes.
-- History stores up to 50 successful Standard and Scientific calculations, newest first. Entries can be copied, removed, or cleared. Consecutive duplicates are skipped.
-- Switch between dark and light themes.
-- Theme, mode, memory, and History use browser `localStorage`. If a write fails, Calcora keeps the current session usable and shows a brief save warning.
+## Key Features
 
-### Keyboard and Accessibility
+- **Standard Calculator:** chained addition, subtraction, multiplication, and division with decimal input, plus clear, delete, and keyboard controls.
+- **Scientific Calculator:** parentheses, powers, factorials, square roots, trigonometric functions, logarithms, π and e constants, and degree/radian selection.
+- **Unit Converter:** eight categories—length, weight/mass, temperature, area, volume, speed, time, and data storage—with unit swapping, clear, live results, and copy when clipboard access is available.
+- **Graph Plotter:** plot, show, hide, and remove up to five functions. Pan by dragging or using arrow keys, zoom or reset the view, and inspect coordinates with the pointer or Shift+Arrow keys.
+- **Memory and History:** MC, MR, M+, M−, and MS memory operations persist in browser `localStorage`. History also persists, keeps up to 50 successful Standard and Scientific calculations, and supports copy, remove, and clear.
+- **Themes:** dark and light themes are available; the selected theme and calculator mode are saved in `localStorage`.
+- **Safe expressions:** expressions are parsed and evaluated by Calcora’s own math engine. User input is not executed with `eval()` or `new Function()`.
+- **Keyboard access:** calculator shortcuts and mode navigation are available from the keyboard. The graph canvas supports keyboard panning and coordinate inspection, with instructions and coordinate announcements for assistive technology.
 
-- The four-mode radio group supports arrow-key navigation, Home, End, and Enter activation; the selected mode and focus stay synchronized.
-- The graph canvas has screen-reader instructions associated with it and announces inspected coordinates after keyboard movement settles.
-- Calculator shortcuts ignore editable fields so they do not take over text entry in the converter or graph input.
+## Technology Stack
 
-## Technology
+- HTML5
+- CSS3
+- Vanilla JavaScript with ES modules
+- Canvas 2D API for graph rendering
+- Node.js built-in test runner (`node:test`)
+- Google Fonts (Inter and JetBrains Mono), with system font fallbacks
 
-- HTML and CSS, including CSS variables for the themes and responsive layout
-- Plain JavaScript ES modules and the Canvas 2D API
-- Node.js built-in test runner (`node:test`); no test dependencies are required
-- Inter and JetBrains Mono are requested from Google Fonts, with system font fallbacks
+There is no framework, build system, or third-party JavaScript dependency in the active application.
 
-## Architecture
+## Getting Started
 
-`index.html` loads the styles in `css/` and starts `js/app.js`. The app module connects the controls to the modules under `js/core/` (calculation and data rules) and `js/ui/` (events and rendering).
+Open the project folder in a terminal. It is the folder that contains `index.html`. Python 3 is required for the local HTTP server:
+
+```bash
+python3 -m http.server 8001
+```
+
+Open [http://localhost:8001](http://localhost:8001) in a browser. Stop the server with `Ctrl+C`. Serving the files over HTTP lets the browser load the JavaScript ES modules reliably. Node.js is needed only to run the automated tests.
+
+## Project Structure
 
 ```text
 .
 ├── .gitignore
 ├── AGENTS.md
-├── assets/calcx-logo.svg
+├── Calcora banner.png
+├── README.md
+├── assets/
+│   └── calcx-logo.svg
 ├── css/
 │   ├── base.css
 │   ├── components.css
@@ -71,6 +76,7 @@ Convert finite decimal or scientific-notation values in eight categories: length
 │   ├── ARCHITECTURE.md
 │   ├── DEVELOPMENT.md
 │   └── FEATURES.md
+├── index.html
 ├── js/
 │   ├── app.js
 │   ├── core/
@@ -92,71 +98,35 @@ Convert finite decimal or scientific-notation values in eight categories: length
 │       ├── modeSwitcher.js
 │       ├── storageFeedback.js
 │       └── theme.js
-├── tests/calcx.test.mjs
-├── index.html
-├── script.js              # Legacy standalone file; not loaded by index.html
-├── style.css               # Legacy standalone file; not loaded by index.html
-└── README.md
+├── Smart-Calculator:screenshots:/
+│   ├── graph-plotter.png
+│   ├── scientific-calculator.png
+│   ├── standard-calculator.png
+│   └── unit-converter.png
+├── tests/
+│   └── calcx.test.mjs
+├── script.js  # Legacy standalone file; not loaded by index.html
+└── style.css  # Legacy standalone file; not loaded by index.html
 ```
 
-## Preview
+## Running Tests
 
-![Calcora Standard Calculator in dark theme](./Smart-Calculator%3Ascreenshots%3A/standard-calculator.png)
-
-*Standard Calculator: dark theme, keypad, Memory controls, and History panel.*
-
-![Calcora Scientific Calculator](./Smart-Calculator%3Ascreenshots%3A/scientific-calculator.png)
-
-*Scientific Calculator: scientific keypad, angle mode, and calculation History.*
-
-![Calcora Unit Converter](./Smart-Calculator%3Ascreenshots%3A/unit-converter.png)
-
-*Unit Converter: category, source and destination units, and live result.*
-
-![Calcora Graph Plotter](./Smart-Calculator%3Ascreenshots%3A/graph-plotter.png)
-
-*Graph Plotter: function controls and plotted curves.*
-
-## Setup and Running
-
-Requirements: a modern browser and Python 3 for the suggested local server. No package installation or build step is needed.
-
-From the project root, run:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open [http://localhost:8000](http://localhost:8000). Stop the server with Ctrl+C. Serving over HTTP is recommended for JavaScript modules.
-
-## Tests
-
-With Node.js available, run the complete existing suite from the project root:
+From the project folder, run the existing Node.js test suite:
 
 ```bash
 node --test tests/calcx.test.mjs
 ```
 
-The suite checks calculator and expression behavior, conversion examples, graph state and keyboard handling, memory and storage failures, mocked mode/theme/history interactions, and static safety/style integrity. It does not launch a real browser or verify visual rendering, real assistive technology behavior, or every device/browser combination.
+The suite has 16 tests. It covers calculator and expression behavior, converter examples, graph data and renderer interactions, memory and storage failures, history, themes, mode switching, and static safety/style checks. These automated tests do not launch a browser or verify visual layout, real assistive technology behavior, or browser compatibility.
 
-## Known Limitations
+## Browser Requirements
 
-- Standard mode handles chained basic arithmetic; parentheses and scientific functions are in Scientific mode.
-- The expression engine handles its documented math grammar; it is not symbolic algebra software.
-- Graph functions and viewport are not saved between page loads, and no more than five curves can be shown at once.
-- History contains only successful Standard and Scientific calculations, not conversions or graph expressions.
-- Preferences and saved values depend on browser `localStorage`; browser settings can clear that data. Clipboard actions depend on browser support and permissions.
-- The automated suite is not a real browser or cross-device test suite.
+Calcora requires a browser that supports JavaScript ES modules, the Canvas 2D API, and `localStorage`. The README does not specify browser versions; no browser-version compatibility matrix is provided. Copy actions depend on the browser’s Clipboard API and its permissions. Google Fonts are requested externally, with local system font fallbacks if the request is unavailable.
 
-## Possible Future Improvements
+## Development and Contributions
 
-- Add real-browser checks for keyboard flows, accessibility announcements, and responsive layouts.
-- Add optional persistence for graph functions and viewport settings.
-- Add more converter categories with focused conversion tests.
-- Capture and maintain the five portfolio screenshots listed above.
+See the [Development Guide](docs/DEVELOPMENT.md) for project setup, where to make changes, and the safe development workflow. Keep changes focused, preserve existing features and stored data, and run the relevant tests. Use the existing expression engine for math input; do not add `eval()` or `new Function()`.
 
-## More Documentation
+## License
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Features](docs/FEATURES.md)
-- [Development](docs/DEVELOPMENT.md)
+No `LICENSE` file is present, so no license has currently been provided.
