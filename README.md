@@ -4,6 +4,8 @@
 
 **Calculate. Convert. Visualize.**
 
+**[Live Demo](https://vanshsharma52005-cmd.github.io/Calcora/)**
+
 ## About Calcora
 
 Calcora is a browser-based calculator application for everyday arithmetic, scientific calculations, unit conversions, and exploring functions on a graph. Its four modes are Standard Calculator, Scientific Calculator, Unit Converter, and Graph Plotter. The app runs as a static site and does not require a build step or JavaScript dependency installation.
