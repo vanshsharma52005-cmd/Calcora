@@ -1,3 +1,5 @@
+![Calcora – Smart Calculator Studio](./Calcora%20banner.png)
+
 # Calcora – Smart Calculator Studio
 
 **Calculate. Convert. Visualize.**
